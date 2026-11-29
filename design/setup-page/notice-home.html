@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App home with the notice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&family=Roboto+Condensed:wght@700&display=swap">
+<style>
+/*HOME_CSS*/
+/* The notice (notice playground): a card in the home's own row style. */
+#notice[hidden] { display: none; }
+.stn-card .sth-row { color: inherit; text-decoration: none; }
+.stn-card .sth-row-text b { color: var(--sth-fg); }
+.stn-card { border-color: rgb(238 155 58 / 38%); background: linear-gradient(180deg, rgb(238 155 58 / 8%), var(--sth-panel) 70%); }
+.stn-ext { color: var(--sth-faint); width: 16px; height: 16px; }
+.stn-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding: 0 14px 12px 44px; margin-top: -4px; }
+.stn-acts:empty { display: none; }
+.stn-quiet { padding: 6px 12px; border: 1px solid var(--sth-line-2); border-radius: 999px; background: transparent; font-size: 13px; color: var(--sth-dim); cursor: pointer; }
+.stn-quiet:active { background: rgb(255 255 255 / 6%); }
+.stn-toast { position: absolute; left: 12px; right: 12px; bottom: 76px; padding: 12px 14px; border-radius: 10px; background: #2a2536; color: var(--sth-fg); font-size: 13.5px; box-shadow: 0 6px 20px rgb(0 0 0 / 50%); z-index: 9; }
+</style>
+</head>
+<body>
+<div id="root">
+<div class="sth"><header class="sth-top"><span class="sth-mark" aria-hidden="true"><svg viewBox="22 21 64 64" focusable="false"><rect x="33" y="26" width="42" height="4.5" fill="#6a5b8c"></rect><circle cx="54" cy="41" r="11" fill="#d9a441"></circle><circle cx="54" cy="41" r="4.5" fill="#2a2340"></circle><path d="M43,77 V41 A11,11 0 0 1 65,41 V60" fill="none" stroke="#efe3c8" stroke-width="4.6"></path><path fill="#c0584a" d="M65,58 C58.5,62.5 56.5,71 57.5,76 Q65,82.5 72.5,76 C73.5,71 71.5,62.5 65,58 Z"></path></svg></span><h1>Stagehand</h1></header>
+<main class="sth-body">
+<h2 class="sth-eyebrow">Servers</h2>
+<div class="sth-card sth-server"><a class="sth-open" href="#"><span class="sth-letter" aria-hidden="true">H</span><span class="sth-text"><span class="sth-name"><span class="sth-sr">Open </span>Home server</span><span class="sth-sub"><span class="sth-host">192.168.1.20:30000</span><span class="sth-chip sth-plain"><svg class="sth-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 7.5-2"></path></svg>Not encrypted</span><span>Opened today</span></span></span></a><button type="button" class="sth-ibtn" aria-label="Edit or remove Home server"><svg class="sth-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1.4"></circle><circle cx="12" cy="12" r="1.4"></circle><circle cx="12" cy="19" r="1.4"></circle></svg></button></div>
+<div class="sth-card sth-server"><a class="sth-open" href="#"><span class="sth-letter" aria-hidden="true">T</span><span class="sth-text"><span class="sth-name"><span class="sth-sr">Open </span>Thursday group</span><span class="sth-sub"><span class="sth-host">foundry.example.net</span><span>Opened 3 days ago</span></span></span></a><button type="button" class="sth-ibtn" aria-label="Edit or remove Thursday group"><svg class="sth-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1.4"></circle><circle cx="12" cy="12" r="1.4"></circle><circle cx="12" cy="19" r="1.4"></circle></svg></button></div>
+<p class="sth-hint">Tap a server to open it; ⋮ to rename it, change its address or remove it.</p>
+<h2 class="sth-eyebrow">Settings</h2>
+<div class="sth-card"><div class="sth-row"><span class="sth-row-icon"><svg class="sth-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4M12 8v4l3 2"></path></svg></span><span class="sth-row-text"><b id="sth-release">Release history</b><span>The Update page reads Foundry's public release notes at foundryvtt.com.</span></span><button type="button" class="sth-switch" role="switch" aria-checked="false" aria-labelledby="sth-release"></button></div></div>
+<div id="notice"></div>
+<footer class="sth-foot">Build 0.5.0 · 1a2b3c4</footer>
+</main>
+<div class="sth-dock"><button type="button" class="sth-btn sth-bright"><svg class="sth-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add a server</button></div>
+</div>
+</div>
+<script>
+function noticeHtml(n) {
+  return `<section class="sth-card stn-card" aria-label="A newer Stagehand">
+    <a class="sth-row" href="#" data-n="open"><span class="sth-row-icon"><svg class="sth-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 16.5V8M8.5 11.5 12 8l3.5 3.5"></path></svg></span>
+      <span class="sth-row-text"><b>Stagehand ${n.version} is out</b><span>What's new, and the APK, on GitHub</span></span>
+      <svg class="sth-icon stn-ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></a>
+    <div class="stn-acts">${noticeActs("stn-quiet")}</div></section>`;
+}
+/*NOTICE_PAGE_JS*/
+</script>
+</body>
+</html>

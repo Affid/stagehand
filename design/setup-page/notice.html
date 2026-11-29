@@ -1,0 +1,143 @@
+<title>New Version Notice</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Signika:wght@400;600&family=Amiri:wght@700&display=swap">
+<style>
+/* A control bar over one stage. The stage shows one place at a time: Setup (a 1600x1000 frame, scaled
+   to fit), a phone (Setup's worlds tab or the app's home), or the extension's popup under a toolbar.
+   One dark look on purpose: it frames Foundry's own dark Setup screen, as the other playgrounds do. */
+:root {
+  --bg: #0b0a13; --bar: #17151f; --line: #2c2836; --fg: #e9e4f2; --muted: #a59eb4;
+  --accent: #ee9b3a; --accent-ink: #1a1206; --bezel: #1d1b24; --bezel-edge: #3a3646;
+  --display: "Amiri", Georgia, serif; --body: "Signika", "Segoe UI", system-ui, sans-serif;
+  color-scheme: dark;
+}
+html, body { height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 14px/1.45 var(--body); display: flex; flex-direction: column; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding-block: 10px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); background: var(--bar); border-bottom: 1px solid var(--line); }
+.bar h1 { margin: 0; font: 700 1.35rem/1 var(--display); letter-spacing: .01em; }
+.bar .tag { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); padding: 2px 8px; border-radius: 999px; }
+.tools { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
+.tools > button { font: inherit; color: var(--fg); background: transparent; border: 1px solid var(--line); border-radius: 6px; padding: 6px 12px; cursor: pointer; }
+.tools > button:hover { background: rgb(255 255 255 / 5%); }
+.seg { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.seg[hidden] { display: none; }
+.seg .lbl { padding: 0 10px; color: var(--muted); font-size: .86rem; }
+.seg button { font: inherit; color: var(--muted); background: transparent; border: 0; border-left: 1px solid var(--line); padding: 6px 12px; cursor: pointer; border-radius: 0; }
+.seg button:hover { background: rgb(255 255 255 / 5%); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); font-weight: 600; }
+.days { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 6px; padding: 0 0 0 10px; }
+.days output { color: var(--fg); font-variant-numeric: tabular-nums; min-width: 9.5em; font-size: .86rem; }
+.days output small { color: var(--muted); font-size: inherit; }
+.days button { font: inherit; color: var(--fg); background: transparent; border: 0; border-left: 1px solid var(--line); padding: 6px 12px; cursor: pointer; }
+.days button:hover { background: rgb(255 255 255 / 5%); }
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.hint { flex-basis: 100%; margin: 0; color: var(--muted); font-size: .86rem; min-width: 0; }
+.hint b { color: var(--fg); font-weight: 600; }
+.stage { flex: 1; min-height: 0; position: relative; overflow: hidden; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 12px; }
+.stage.actual { overflow: auto; }
+.box { position: absolute; top: 12px; left: 50%; transform-origin: top center; }
+.stage.actual .box { position: relative; left: 0; top: 0; transform: none !important; margin: 0 auto; }
+iframe { display: block; border: 0; width: 100%; height: 100%; background: #000; }
+/* Setup: a desktop window. */
+.desk { width: 1600px; height: 1000px; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
+/* A phone: bezel, status bar, the screen, the gesture bar. */
+.phone { width: 412px; padding: 10px; background: var(--bezel); border: 1px solid var(--bezel-edge); border-radius: 34px; box-shadow: 0 20px 50px rgb(0 0 0 / 60%); }
+.phone .screen { border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; height: 915px; background: #000; }
+.phone .status { flex: none; height: 24px; display: flex; align-items: center; justify-content: space-between; padding: 0 18px; color: #f2eef8; font: 600 12px/1 var(--body); background: #0b0a13; }
+.phone iframe { flex: 1; min-height: 0; }
+.phone .gesture { flex: none; height: 20px; display: grid; place-items: center; background: #0d0c16; }
+.phone .gesture span { width: 108px; height: 4px; border-radius: 2px; background: #cfc8dc; opacity: .8; }
+/* The popup: hangs from the extension's button on a browser toolbar. */
+.browser { width: 760px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #202124; box-shadow: 0 20px 50px rgb(0 0 0 / 60%); }
+.browser .tb { display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 12px; background: #35363a; }
+.browser .url { flex: 1; height: 28px; border-radius: 14px; background: #202124; color: #bdc1c6; display: flex; align-items: center; padding: 0 14px; font: 13px/1 system-ui, sans-serif; }
+.browser .ext { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: rgb(255 255 255 / 12%); }
+.browser .ext svg { width: 20px; height: 20px; }
+.browser .page { position: relative; height: 640px; background: repeating-linear-gradient(135deg, #1a1820 0 12px, #1d1b24 12px 24px); }
+.browser .pop { position: absolute; right: 10px; top: 4px; width: 380px; height: 600px; border-radius: 8px; overflow: hidden; box-shadow: 0 8px 28px rgb(0 0 0 / 65%); border: 1px solid #3c3a44; }
+@media (max-width: 700px) { .tools { margin-left: 0; } }
+</style>
+
+<header class="bar">
+  <h1>New Version Notice</h1>
+  <span class="tag">Approved 2026-11-29 · nothing is saved</span>
+  <div class="tools">
+    <span class="seg" role="group" aria-label="Where"><span class="lbl">Where</span><button type="button" data-place="setup" aria-pressed="true">Setup</button><button type="button" data-place="phone" aria-pressed="false">Setup on a phone</button><button type="button" data-place="home" aria-pressed="false">App home</button><button type="button" data-place="popup" aria-pressed="false">Extension popup</button></span>
+    <span class="days"><output id="day" aria-live="polite">Today</output><button type="button" id="next">A day passes</button></span>
+    <button type="button" id="fit">Actual size</button>
+    <button type="button" id="reset">Reset</button>
+  </div>
+  <p class="hint" id="hint"></p>
+</header>
+<main class="stage" id="stage"><div class="box" id="box"></div></main>
+
+<script>
+const HINTS = {
+  setup: "The Setup page, as people with the <b>unpacked extension</b> see it (and the app on a tablet): one line at the foot of the worlds list, above <b>Settings</b>. Store installs never see it. Try <b>What's new</b>, then <b>Remind me in a week</b>, then let days pass.",
+  phone: "The app on a phone: the worlds tab is the same list, so the line sits at its foot, under News, above <b>Settings</b>: out of sight until you scroll the worlds list to the end. The app home's card is the one phone users meet.",
+  home: "The app's home screen (the list of servers): a card in the home's own row style, just above the build line. Tapping it opens the release page in the browser, with what's new and the APK.",
+  popup: "The extension's popup (the toolbar button), for <b>unpacked</b> installs only. First under the title: Chrome caps a popup at 600 px tall, so the foot would be out of sight. There's room to say how to put the new zip in place.",
+};
+const SRC = {
+  setup: () => "setup-shell.html?calm=1&notice=1",
+  phone: () => "setup-shell.html?calm=1&phone=1&notice=1",
+  home: () => "notice-home.html",
+  popup: () => "notice-popup.html",
+};
+const ICON = '<svg viewBox="22 21 64 64" aria-hidden="true"><rect x="33" y="26" width="42" height="4.5" fill="#6a5b8c"></rect><circle cx="54" cy="41" r="11" fill="#d9a441"></circle><circle cx="54" cy="41" r="4.5" fill="#2a2340"></circle><path d="M43,77 V41 A11,11 0 0 1 65,41 V60" fill="none" stroke="#efe3c8" stroke-width="4.6"></path><path fill="#c0584a" d="M65,58 C58.5,62.5 56.5,71 57.5,76 Q65,82.5 72.5,76 C73.5,71 71.5,62.5 65,58 Z"></path></svg>';
+const S = { place: "setup", day: 0, until: null, fit: true };
+const box = document.getElementById("box"), stage = document.getElementById("stage");
+let view = null;
+
+const visible = () => S.until === null || S.day >= S.until;
+function send() { view?.contentWindow?.postMessage({ type: "notice", visible: visible() }, "*"); }
+function dayText() {
+  const d = S.day === 0 ? "Today" : `Day ${S.day}`;
+  const hidden = visible() ? "" : ` <small>· back on day ${S.until}</small>`;
+  document.getElementById("day").innerHTML = d + hidden;
+}
+function frame() {
+  const src = SRC[S.place]();
+  const iframe = `<iframe id="view" title="Mockup" src="${src}"></iframe>`;
+  if (S.place === "setup") box.innerHTML = `<div class="desk">${iframe}</div>`;
+  else if (S.place === "popup") box.innerHTML = `<div class="browser"><div class="tb"><div class="url">192.168.1.20:30000/setup</div><span class="ext" title="Stagehand">${ICON}</span></div><div class="page"><div class="pop">${iframe}</div></div></div>`;
+  else box.innerHTML = `<div class="phone"><div class="screen"><div class="status"><span>9:41</span><span>●●●</span></div>${iframe}<div class="gesture"><span></span></div></div></div>`;
+  view = document.getElementById("view");
+  document.getElementById("hint").innerHTML = HINTS[S.place];
+  scale();
+}
+function scale() {
+  const el = box.firstElementChild;
+  if (!el) return;
+  if (!S.fit) { box.style.transform = ""; return; }
+  const w = stage.clientWidth - 32, h = stage.clientHeight - 24;
+  const s = Math.min(1, w / el.offsetWidth, h / el.offsetHeight);
+  box.style.transform = `translateX(-50%) scale(${s})`;
+}
+addEventListener("message", (e) => {
+  if (!view || e.source !== view.contentWindow) return;
+  if (e.data?.type === "notice-ready") send();
+  if (e.data?.type === "notice-later") { S.until = S.day + e.data.days; dayText(); }
+});
+function pick(attr, key) {
+  document.querySelectorAll(`[data-${attr}]`).forEach((b) => b.addEventListener("click", () => {
+    document.querySelectorAll(`[data-${attr}]`).forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    S[key] = b.dataset[attr];
+    frame();
+  }));
+}
+pick("place", "place");
+document.getElementById("next").addEventListener("click", () => { S.day += 1; dayText(); send(); });
+document.getElementById("reset").addEventListener("click", () => { S.day = 0; S.until = null; dayText(); frame(); });
+const fitBtn = document.getElementById("fit");
+fitBtn.addEventListener("click", () => {
+  S.fit = !S.fit;
+  stage.classList.toggle("actual", !S.fit);
+  fitBtn.textContent = S.fit ? "Actual size" : "Fit to window";
+  scale();
+});
+addEventListener("resize", scale);
+dayText();
+frame();
+</script>

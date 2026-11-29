@@ -1,0 +1,16 @@
+/* A newer Stagehand: one quiet line at the rail's foot, above Settings (notice playground). */
+.stn { flex: none; display: grid; gap: 4px; margin-top: 4px; padding: 7px 10px 6px; border: 1px solid rgb(238 155 58 / 28%); border-radius: 4px; background: rgb(238 155 58 / 6%); font-size: 12.5px; }
+.stn p { margin: 0; display: flex; align-items: center; gap: 7px; color: var(--color-light-1); }
+.stn p i { color: var(--color-warm-1); font-size: 13px; }
+.stn-acts { display: flex; flex-wrap: nowrap; align-items: center; gap: 8px; padding-left: 20px; min-height: 22px; white-space: nowrap; }
+.stn-link { display: inline-flex; align-items: center; gap: 5px; color: var(--color-light-2); text-decoration: underline; text-decoration-color: var(--color-light-5); text-underline-offset: 2px; }
+.stn-link i { font-size: 10px; color: var(--color-light-4); }
+.stn-link:hover { color: var(--color-warm-1); }
+.stn .stn-later { width: auto; height: auto; min-height: 0; padding: 1px 6px; margin: 0; border: 1px solid rgb(255 255 255 / 16%); border-radius: 3px; background: rgb(0 0 0 / 20%); font-size: 12px; line-height: 1.5; color: var(--color-light-3); box-shadow: none; }
+.stn .stn-later:hover { color: var(--color-light-1); border-color: var(--color-light-5); text-shadow: none; }
+.stn-acts .stn-link { margin-right: 4px; }
+/* The real page's foot (packages/extension/src/ui/shell/shell.css). */
+.sts-rail .sts-foot { flex: none; display: grid; justify-items: center; gap: 2px; }
+.sts-rail .sts-foot .sts-settings { width: auto; height: auto; min-height: 0; padding: 2px 8px; border: none; background: none; gap: 6px; font-size: 12px; color: var(--color-light-3); }
+.sts-rail .sts-foot .sts-settings:hover { color: var(--color-light-1); text-shadow: none; }
+.st-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

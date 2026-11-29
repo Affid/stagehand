@@ -5,7 +5,7 @@ A clickable mockup of the replacement Setup page. Decisions and open questions:
 
 ```sh
 ./assets.sh            # Foundry's CSS, fonts and images from ~/foundry/vtt into fvtt/ (git-ignored)
-node build.mjs         # out/index.html is the playground; out/phone.html the phone playground; out/updates.html the updates playground; out/setup-shell.html the page itself
+node build.mjs         # out/index.html is the playground; out/phone.html the phone playground; out/updates.html the updates playground; out/notice.html the new-version notice playground; out/setup-shell.html the page itself
 node checks/run.mjs    # 41 Playwright checks; screenshots go to out/shots/
 ```
 
@@ -18,6 +18,10 @@ node checks/run.mjs    # 41 Playwright checks; screenshots go to out/shots/
   `?phone=1&running=<world>&people=<n>`), `_boot.js`.
 - `updates.html` — the updates playground: the Library with the Updates tab, and what the check finds
   (updates, nothing, no answer).
+- `notice.html` — the new-version notice playground (`docs/NEW-VERSION-NOTICE-PLAN.md`): the line at the rail's foot
+  (`src/_notice.*`, `?notice=1`), the app home (`notice-home.html`) and the popup (`notice-popup.html`),
+  those two from the real components' markup with their real stylesheets read at build time; Remind me in a week
+  and days passing.
 - `phone.html` — the phone playground: the new page or Foundry's, small phone, phone or tablet, a world running or not, and Foundry's own
   page today (`out/today.jpg`, made by `node scripts/dev/phone-today.ts` from the repo root while
   Foundry runs; copied by the build when present).

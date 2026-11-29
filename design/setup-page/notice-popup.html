@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Popup with the notice</title>
+<style>
+/*POPUP_CSS*/
+/* The notice (notice playground): first, under the title. Chrome caps a popup at 600 px tall, so
+   anything at the bottom of this panel would be below the fold. */
+#notice[hidden] { display: none; }
+.stp .stn-pop { padding: 12px; border: 1px solid rgb(238 155 58 / 40%); border-radius: 6px; background: linear-gradient(180deg, rgb(238 155 58 / 8%), var(--surface) 75%); }
+.stn-pop h2.stn-h { margin: 0; font-size: 14px; letter-spacing: 0; text-transform: none; color: var(--fg); }
+.stn-pop .stn-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+.stn-pop a { color: var(--fg); text-decoration: underline; text-decoration-color: var(--muted); text-underline-offset: 2px; }
+.stn-pop a:hover { color: var(--accent); }
+.stp .stn-pop button { padding: 3px 10px; }
+.stn-toast { position: fixed; left: 12px; right: 12px; bottom: 12px; padding: 10px 12px; border-radius: 6px; background: #2a2536; color: var(--fg); font-size: 13px; box-shadow: 0 6px 20px rgb(0 0 0 / 50%); }
+</style>
+</head>
+<body>
+<div id="root"><main class="stp"><h1>Stagehand</h1><div id="notice"></div><section class="stp-site" aria-labelledby="stp-site-h"><h2 id="stp-site-h">This site</h2><p class="stp-addr">192.168.1.20:30000</p><p class="stp-ok" role="status">On for this server.</p></section><section aria-labelledby="stp-servers-h"><h2 id="stp-servers-h">Servers</h2><ul class="stp-servers"><li><span class="stp-addr">192.168.1.20:30000</span><button type="button" class="stp-quiet" aria-label="Remove 192.168.1.20:30000">Remove</button></li></ul><form class="stp-add"><input aria-label="Server address" placeholder="http://localhost:30000"><button type="submit">Add</button></form><p class="stp-muted stp-small">Removing a server keeps its library in this browser, for when you add it again.</p></section><section aria-labelledby="stp-release-h"><h2 id="stp-release-h">Release history</h2><p class="stp-muted">The Update page's Release history reads Foundry's public release notes at foundryvtt.com. Nothing is sent there but the page requests, and no cookies.</p><button type="button">Allow foundryvtt.com</button></section><footer class="stp-muted stp-small">Build 0.5.0 · 1a2b3c4 · 2026-12-01 12:00</footer></main></div>
+<script>
+function noticeHtml(n) {
+  return `<section class="stn-pop" aria-labelledby="stn-h"><h2 class="stn-h" id="stn-h">Stagehand ${n.version} is out</h2>
+    <p class="stp-muted stp-small">Your browser doesn't update a Stagehand loaded from a zip. Download the new zip, unzip it over this one's folder, then press reload on Stagehand in chrome://extensions.</p>
+    <div class="stn-acts"><a href="#" data-n="open">What's new ↗</a>${noticeActs("stn-btn")}</div></section>`;
+}
+/*NOTICE_PAGE_JS*/
+</script>
+</body>
+</html>

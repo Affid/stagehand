@@ -32,6 +32,9 @@ is the way it is.
 - [UPDATES-PLAN.md](UPDATES-PLAN.md): checking, reviewing and installing
   module and system updates on Setup, with warnings and progress. Its
   mockup is the Library's Updates tab in `../design/setup-page`.
+- [NEW-VERSION-NOTICE-PLAN.md](NEW-VERSION-NOTICE-PLAN.md): telling people
+  who installed the APK or the unpacked extension that a newer Stagehand is
+  out, through the daily config file.
 
 ## Android app
 
