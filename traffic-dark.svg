@@ -18,13 +18,13 @@
 <line x1="45.2" x2="768" y1="104" y2="104" stroke="#21262d" stroke-width="1"/>
 <text x="37.2" y="108" font-size="11" fill="#9198a1" text-anchor="end">40</text>
 <text x="45.2" y="286" font-size="11" fill="#9198a1">Nov 10, 2026</text>
-<text x="172.8" y="286" font-size="11" fill="#9198a1" text-anchor="middle">Nov 13</text>
-<text x="342.8" y="286" font-size="11" fill="#9198a1" text-anchor="middle">Nov 17</text>
-<text x="470.4" y="286" font-size="11" fill="#9198a1" text-anchor="middle">Nov 20</text>
-<text x="640.4" y="286" font-size="11" fill="#9198a1" text-anchor="middle">Nov 24</text>
-<text x="768" y="286" font-size="11" fill="#9198a1" text-anchor="end">Nov 27</text>
-<path d="M45.2 260 L87.7 248 L130.2 152 L172.8 236 L215.3 256 L257.8 248 L300.3 240 L342.8 252 L385.3 240 L427.9 260 L470.4 256 L512.9 252 L555.4 264 L597.9 252 L640.4 256 L683 256 L725.5 264 L768 260" fill="none" stroke="#3987e5" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="205.8" y="286" font-size="11" fill="#9198a1" text-anchor="middle">Nov 14</text>
+<text x="326.3" y="286" font-size="11" fill="#9198a1" text-anchor="middle">Nov 17</text>
+<text x="486.9" y="286" font-size="11" fill="#9198a1" text-anchor="middle">Nov 21</text>
+<text x="607.4" y="286" font-size="11" fill="#9198a1" text-anchor="middle">Nov 24</text>
+<text x="768" y="286" font-size="11" fill="#9198a1" text-anchor="end">Nov 28</text>
+<path d="M45.2 260 L85.4 248 L125.5 152 L165.7 236 L205.8 256 L246 248 L286.1 240 L326.3 252 L366.4 240 L406.6 260 L446.8 256 L486.9 252 L527.1 264 L567.2 252 L607.4 256 L647.5 256 L687.7 264 L727.8 260 L768 260" fill="none" stroke="#3987e5" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="768" cy="260" r="4" fill="#3987e5" stroke="#0d1117" stroke-width="2"/>
-<path d="M45.2 232 L87.7 152 L130.2 112 L172.8 124 L215.3 136 L257.8 224 L300.3 208 L342.8 184 L385.3 208 L427.9 188 L470.4 208 L512.9 128 L555.4 240 L597.9 236 L640.4 168 L683 248 L725.5 256 L768 220" fill="none" stroke="#d95926" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="768" cy="220" r="4" fill="#d95926" stroke="#0d1117" stroke-width="2"/>
+<path d="M45.2 232 L85.4 152 L125.5 112 L165.7 124 L205.8 136 L246 224 L286.1 208 L326.3 184 L366.4 208 L406.6 188 L446.8 208 L486.9 128 L527.1 240 L567.2 236 L607.4 168 L647.5 248 L687.7 256 L727.8 220 L768 232" fill="none" stroke="#d95926" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="768" cy="232" r="4" fill="#d95926" stroke="#0d1117" stroke-width="2"/>
 </svg>
