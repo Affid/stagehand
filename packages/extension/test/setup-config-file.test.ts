@@ -14,9 +14,14 @@ import {
   SetupConfigSchema,
 } from "../src/adapters/config.ts";
 
-const { latest, ...adapters } = published as typeof published & {
-  readonly latest?: string;
-};
+// Read as plain data: the file's type comes from its contents, and `latest`
+// comes and goes with releases, so nothing here may depend on it (CI broke
+// on the first announce, 2026-11-30).
+const file: Readonly<Record<string, unknown>> = published;
+const latest: unknown = file.latest;
+const adapters = Object.fromEntries(
+  Object.entries(file).filter(([key]) => key !== "latest"),
+);
 
 describe("the published Setup config", () => {
   test("is a valid Setup config", () => {
@@ -34,7 +39,10 @@ describe("the published Setup config", () => {
   });
 
   test("names a released version as the newest, if any", () => {
-    if (latest === undefined) return;
+    if (typeof latest !== "string") {
+      expect(latest).toBeUndefined();
+      return;
+    }
     expect(SetupConfigSchema.parse(published).latest).toBe(latest);
     // A version this repository hasn't built yet can't have been released.
     expect(isNewerVersion(latest, manifest.version)).toBe(false);
