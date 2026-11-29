@@ -219,3 +219,40 @@ body {
   padding-top: 8px;
   border-top: 1px solid var(--line);
 }
+
+/* A newer Stagehand (new-version notice): first under the title, since
+   Chrome caps a popup at 600 px and the panel's foot is out of sight. */
+.stp .stp-newver {
+  padding: 12px;
+  border: 1px solid rgb(238 155 58 / 40%);
+  border-radius: 6px;
+  background: linear-gradient(180deg, rgb(238 155 58 / 8%), var(--surface) 75%);
+}
+
+.stp .stp-newver h2 {
+  margin: 0;
+  font-size: 14px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--fg);
+}
+
+.stp-newver .stp-row {
+  flex-wrap: wrap;
+  gap: 6px 14px;
+}
+
+.stp-newver a {
+  color: var(--fg);
+  text-decoration: underline;
+  text-decoration-color: var(--muted);
+  text-underline-offset: 2px;
+}
+
+.stp-newver a:hover {
+  color: var(--accent);
+}
+
+.stp .stp-newver button {
+  padding: 3px 10px;
+}

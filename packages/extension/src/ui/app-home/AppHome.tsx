@@ -12,10 +12,12 @@ import type {
   AppHome as AppLinks,
   SettingsPlatform,
 } from "../settings/platform.ts";
+import { useNewVersion } from "../settings/useNewVersion.ts";
 import { type Servers, useServers } from "../settings/useServers.ts";
 import { AddSheet } from "./AddSheet.tsx";
 import { type BackStack, BackContext } from "./back.ts";
 import { Mark, Plus } from "./icons.tsx";
+import { NewVersionCard } from "./NewVersionCard.tsx";
 import { ReleaseSwitch } from "./ReleaseSwitch.tsx";
 import { ServerCard } from "./ServerCard.tsx";
 import { ServerSheet } from "./ServerSheet.tsx";
@@ -143,6 +145,7 @@ function useSheet() {
 export function AppHome(props: AppHomeProps) {
   const { platform, app } = props;
   const servers = useServers(platform);
+  const newVersion = useNewVersion(platform);
   const [open, setOpen] = useSheet();
   return (
     <BackContext.Provider value={props.back}>
@@ -163,6 +166,7 @@ export function AppHome(props: AppHomeProps) {
           />
           <h2 class="sth-eyebrow">{t("home.settings")}</h2>
           <ReleaseSwitch t={t} platform={platform} />
+          <NewVersionCard t={t} view={newVersion} />
           <footer class="sth-foot">
             {t("set.build", { build: platform.build })}
           </footer>

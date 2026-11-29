@@ -68,6 +68,8 @@ export interface Actions {
   markSorted(ids: readonly string[]): Promise<void>;
   /** News: these articles were opened and are no longer "New". */
   newsSeen(urls: readonly string[]): Promise<void>;
+  /** Remind me in a week: the newer Stagehand's notice goes until then. */
+  snoozeNewVersion(version: string): Promise<void>;
   /** Our check's results, saved per server: a full check replaces the last. */
   saveChecks(
     full: boolean,
@@ -379,6 +381,21 @@ function worldActions(
   };
 }
 
+/** A newer Stagehand's notice: Remind me in a week, for this browser or app. */
+function noticeActions(b: Base, send: Send, store: Store) {
+  return {
+    async snoozeNewVersion(version: string): Promise<void> {
+      const next = await b.guarded(() =>
+        send<SetupState>({ kind: "snooze-new-version", version }),
+      );
+      if (next)
+        store.set((s) => ({
+          data: { ...s.data, newVersion: next.newVersion },
+        }));
+    },
+  };
+}
+
 /**
  * This browser's own view of the server, saved per server: news read, our
  * check's results and refused downloads (updates plan).
@@ -456,6 +473,7 @@ export function createActions(
       await b.refresh();
     },
     ...viewActions(b, send, store),
+    ...noticeActions(b, send, store),
     // Errors come back as answers: the history says what went wrong itself.
     releases: (version) =>
       send<ReleasesAnswer>({

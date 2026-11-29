@@ -54,6 +54,21 @@ export interface NewVersionInput {
   readonly now: number;
 }
 
+/**
+ * Whether a page may show `value`: a plain version and one of our two
+ * release pages, so a link drawn from it can only go there.
+ */
+export function isNewVersion(value: unknown): value is NewVersion {
+  if (typeof value !== "object" || value === null) return false;
+  const { version, url } = value as Partial<NewVersion>;
+  if (typeof version !== "string" || !RELEASE_VERSION.test(version))
+    return false;
+  return (
+    url === releaseUrl("app", version) ||
+    url === releaseUrl("unpacked", version)
+  );
+}
+
 /** The newer release to tell this install about, or undefined. */
 export function newVersion(input: NewVersionInput): NewVersion | undefined {
   const { latest, install, snooze } = input;

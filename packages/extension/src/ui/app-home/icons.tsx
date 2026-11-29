@@ -72,3 +72,16 @@ export const Mark = () => (
     </svg>
   </span>
 );
+
+export const ArrowUpCircle = () => (
+  <Icon>
+    <circle cx="12" cy="12" r="9" />
+    <path d="M12 16.5V8M8.5 11.5 12 8l3.5 3.5" />
+  </Icon>
+);
+
+export const External = () => (
+  <Icon>
+    <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
+  </Icon>
+);

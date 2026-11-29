@@ -631,6 +631,83 @@
   text-shadow: none;
 }
 
+/* A newer Stagehand (docs/NEW-VERSION-NOTICE-PLAN.md): one quiet line above
+   Settings, a faint warm box so it can be found without shouting. */
+.sts-shell .sts-newver {
+  justify-self: stretch;
+  display: grid;
+  gap: 4px;
+  margin: 4px 0 2px;
+  padding: 7px 10px 6px;
+  border: 1px solid rgb(238 155 58 / 28%);
+  border-radius: 4px;
+  background: rgb(238 155 58 / 6%);
+  font-size: 12.5px;
+}
+
+.sts-shell .sts-newver p {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-light-1);
+}
+
+.sts-shell .sts-newver p i {
+  font-size: 13px;
+  color: var(--color-warm-1);
+}
+
+.sts-shell .sts-newver .acts {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 22px;
+  padding-left: 22px;
+  white-space: nowrap;
+}
+
+.sts-shell .sts-newver a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-right: 4px;
+  color: var(--color-light-2);
+  text-decoration: underline;
+  text-decoration-color: var(--color-light-5);
+  text-underline-offset: 2px;
+}
+
+.sts-shell .sts-newver a i {
+  font-size: 10px;
+  color: var(--color-light-4);
+}
+
+.sts-shell .sts-newver a:hover {
+  color: var(--color-warm-1);
+}
+
+.sts-shell .sts-newver button {
+  width: auto;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 1px 6px;
+  border: 1px solid rgb(255 255 255 / 16%);
+  border-radius: 3px;
+  background: rgb(0 0 0 / 20%);
+  box-shadow: none;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--color-light-3);
+}
+
+.sts-shell .sts-newver button:hover {
+  border-color: var(--color-light-5);
+  color: var(--color-light-1);
+  text-shadow: none;
+}
+
 .sts-shell .sts-build {
   margin: 0;
   flex: none;

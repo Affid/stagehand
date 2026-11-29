@@ -15,6 +15,7 @@ import { worldOrder } from "@stagehand/ui/model/order.ts";
 import { systemTitle } from "../model/system.ts";
 import { worldModules } from "@stagehand/ui/model/world-modules.ts";
 import { age, type WorldRow, worldRow } from "../model/worlds.ts";
+import { NewVersionLine } from "./NewVersionLine.tsx";
 import { RailNews } from "./RailNews.tsx";
 import { cssImage, filterWorlds, type Route } from "./route.ts";
 
@@ -223,11 +224,15 @@ function RailBar(props: {
   );
 }
 
-/** The rail's foot: Stagehand's settings panel, and a dev build's label. */
+/**
+ * The rail's foot: a newer Stagehand, if one is out, Stagehand's settings
+ * panel, and a dev build's label.
+ */
 function RailFoot() {
   const { t, actions } = useUi();
   return (
     <footer class="sts-foot">
+      <NewVersionLine />
       <button
         type="button"
         class="sts-settings"

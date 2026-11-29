@@ -8,6 +8,8 @@ import type { SettingsPlatform, SettingsTab } from "./platform.ts";
 import { ReleaseAccess } from "./ReleaseAccess.tsx";
 import { ServerList } from "./ServerList.tsx";
 import { ThisSite } from "./ThisSite.tsx";
+import { NewVersionNotice } from "./NewVersionNotice.tsx";
+import { useNewVersion } from "./useNewVersion.ts";
 import { useServers } from "./useServers.ts";
 
 const t = createTranslator(pickLanguage("", globalThis.navigator.language));
@@ -36,9 +38,11 @@ export function SettingsPanel(props: { readonly platform: SettingsPlatform }) {
   const servers = useServers(platform);
   const tab = useFoundryTab(platform);
   const here = tab ? foundryServerOfPage(tab.url) : undefined;
+  const newVersion = useNewVersion(platform);
   return (
     <main class="stp">
       <h1>{t("set.title")}</h1>
+      <NewVersionNotice t={t} view={newVersion} />
       {tab && here && servers.list ? (
         <ThisSite
           t={t}
