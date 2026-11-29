@@ -83,7 +83,9 @@ test("the unpacked extension: the rail's line, the popup's notice, Remind me", a
     await panel.goto(settingsUrl(ext));
     const notice = panel.locator(".stp-newver");
     await expect(notice).toContainText(`Stagehand ${NEWER} is out`);
-    await expect(notice).toContainText("chrome://extensions");
+    await expect(notice).toContainText(
+      "Your browser doesn't update a Stagehand loaded from a zip.",
+    );
     // First under the title: Chrome caps a popup at 600 px.
     await expect(panel.locator("main > h1 + .stp-newver")).toHaveCount(1);
     await panel.screenshot({ path: `${SCREENS}/new-version-popup.png` });

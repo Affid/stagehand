@@ -1,6 +1,7 @@
 // The popup's notice of a newer Stagehand: first under the title, since
 // Chrome caps a popup at 600 px and the panel's foot is out of sight there.
-// Only unpacked installs get one, so it says how to put the new zip in place.
+// Only unpacked installs get one, so it says why; how to put the new one in
+// place is theirs: they installed it by hand (owner, 2026-11-29).
 import type { Translate } from "@stagehand/ui/i18n.ts";
 import type { NewVersionView } from "./useNewVersion.ts";
 

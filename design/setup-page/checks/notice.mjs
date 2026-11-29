@@ -51,7 +51,7 @@ expect(await count(".stn-card") === 1, "the card comes back a week later");
 
 await p.click('[data-place="popup"]'); await p.waitForTimeout(1000);
 r.popup = await f().locator(".stn-pop").innerText();
-expect(/chrome:\/\/extensions/.test(r.popup), "the popup says how to put the zip in place");
+expect(/loaded from a zip\./.test(r.popup) && !/chrome:\/\/extensions/.test(r.popup), "the popup says why, not how to install");
 r.popupFirst = await f().locator("main.stp").evaluate((m) => m.children[1]?.id);
 expect(r.popupFirst === "notice", "the popup's notice comes first, under the title");
 await shot("notice-4-popup");

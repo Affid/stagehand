@@ -111,7 +111,7 @@ describe("the extension's popup: first, under the title", () => {
     expect(screen.queryByText(/is out/)).toBeNull();
   });
 
-  test("the notice says how to put the zip in place and links the release", async () => {
+  test("the notice says why it shows and links the release; how to install is theirs", async () => {
     const { platform } = platformWith(NV);
     const { container } = render(<SettingsPanel platform={platform} />);
     const heading = await screen.findByRole("heading", {
@@ -119,7 +119,11 @@ describe("the extension's popup: first, under the title", () => {
     });
     const box = heading.closest("section")!;
     expect(container.querySelector("main > h1")?.nextElementSibling).toBe(box);
-    expect(box.textContent).toContain("chrome://extensions");
+    expect(box.textContent).toContain(
+      "Your browser doesn't update a Stagehand loaded from a zip.",
+    );
+    // They installed it by hand, so they know how and where (owner).
+    expect(box.textContent).not.toContain("chrome://extensions");
     const link = within(box).getByRole("link", { name: /What's new/ });
     expect(link.getAttribute("href")).toBe(NV.url);
     expect(link.getAttribute("target")).toBe("_blank");

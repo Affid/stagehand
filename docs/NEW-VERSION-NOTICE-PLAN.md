@@ -99,8 +99,11 @@ complete; no lasting reminder for the Chromium toast).
   (`ui/app-home/AppHome.tsx`, `sth-foot`).
 - **Extension popup:** first, under the title (`ui/settings/SettingsPanel.tsx`).
   Not at its foot: Chrome caps a popup at 600 px tall, and the panel is
-  already about that tall, so the foot is out of sight. The popup has room
-  to say how to put the new zip in place.
+  already about that tall, so the foot is out of sight. It says why it
+  shows ("Your browser doesn't update a Stagehand loaded from a zip.") and
+  not how to install the new one: they installed it by hand, so they know
+  how and where (owner, 2026-11-29; the mockup first had the steps, with
+  `chrome://extensions`, wrong for a Firefox temporary add-on).
 - **App, phone layout of Setup:** the worlds tab is the same `WorldRail`, so
   the rail foot's line is there too, but only after the whole worlds list
   and News. The app home's card is the one phone users actually meet.
