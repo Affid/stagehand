@@ -6,7 +6,8 @@ playground's opening state, "Remind me in a week" and the app home card
 above the build line. The mockup (`design/setup-page`, `notice.html`;
 playground https://claude.ai/artifact/8UBsZdxgWKrKyj9NoxvTDk, version 2,
 the approved version only) is the spec. Built 2026-11-29 (phases 1 to 3,
-notes under Phases); ships with extension and app 0.5.0, not released.
+notes under Phases); released in extension and app 0.5.0 on 2026-11-30,
+with `latest` announced as 0.5.0 the same day.
 
 ## Goal
 
