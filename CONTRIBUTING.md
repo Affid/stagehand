@@ -78,7 +78,16 @@ companion's updates:
 5. Tag `stagehand-extension-v<version>` and `stagehand-app-v<version>`,
    push, and create a GitHub release for each, the app's last so it is
    marked Latest.
-6. Upload the zip to the Chrome Web Store
+6. Announce it to the app and to unpacked installs: once both releases
+   exist with their files, set `latest` in `config/setup-config.json` to
+   `<version>`, commit as `chore(release): announce extension and app
+<version>` and push. Within a day each copy that fetches the file says
+   a newer Stagehand is out, with a link to its release page
+   ([docs/NEW-VERSION-NOTICE-PLAN.md](docs/NEW-VERSION-NOTICE-PLAN.md));
+   store installs never do. Not in the release commit: the tags go up with
+   main before the releases exist. `pnpm config:write` keeps the field,
+   and a test fails if it names a version newer than the manifest's.
+7. Upload the zip to the Chrome Web Store
    ([docs/store/CHROME-WEB-STORE.md](docs/store/CHROME-WEB-STORE.md)).
 
 When the companion releases on the same day, it goes first: its workflow

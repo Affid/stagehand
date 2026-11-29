@@ -5,7 +5,8 @@ day (at the end) and approved the mockup ("looks good to me"): the
 playground's opening state, "Remind me in a week" and the app home card
 above the build line. The mockup (`design/setup-page`, `notice.html`;
 playground https://claude.ai/artifact/8UBsZdxgWKrKyj9NoxvTDk, version 2,
-the approved version only) is the spec. Not built.
+the approved version only) is the spec. Built 2026-11-29 (phases 1 to 3,
+notes under Phases); ships with extension and app 0.5.0, not released.
 
 ## Goal
 
@@ -72,9 +73,10 @@ how the extension was installed, so this can't happen on the page.
 - **Extension:** only when the browser won't update it, that is when
   `chrome.management.getSelf()` reports `installType: "development"`
   (unpacked in Chrome; a temporary add-on in Firefox). `getSelf` needs no
-  `management` permission. Phase 1 confirms this on Chrome and Firefox
-  before relying on it. The fallback test: store installs carry an
-  `update_url` in `chrome.runtime.getManifest()`, and unpacked ones don't.
+  `management` permission (the live spec confirmed it in Chromium; the
+  security review confirmed Firefox from its documentation). No fallback
+  was built: the `update_url` test could only ever say "don't show", which
+  is what an unknown install type already does.
 - **Never:** store installs (`normal`, `admin`, `sideload`), dev builds
   (`IS_DEV_BUILD`; a developer's unpacked build is usually at or past
   `latest`, and tests stay stable), and any case where the install type
@@ -157,14 +159,30 @@ installType, isDev)`, giving `{ version, url }` or nothing. The
    background computes it (extension: `management.getSelf`; app: always
    sideloaded), puts it in `SetupState` and answers the popup and the app
    home through their settings platform. Confirm `getSelf` without the
-   permission on Chrome and Firefox.
+   permission on Chrome and Firefox. Done 2026-11-29: the model is
+   `newVersion()` in `packages/extension/src/background/new-version.ts`
+   (with `installTypeOf`, `releaseUrl`, `isNewVersion` and the snooze
+   store), wired into `RouterDeps.newVersion` by both backgrounds; the
+   messages are `new-version` (extension pages only) and
+   `snooze-new-version` (any of the notice's places).
 2. **Notice.** The component and its placements as approved, strings in
    `packages/ui/src/strings/en.json`, component tests. Live check: the
    unpacked extension on the local Foundry server with a cached config
    whose `latest` is higher than the running version, and the app on the
    MLPixel37 emulator the same way. Screenshots go in the results report.
+   Done 2026-11-29: `ui/shell/NewVersionLine.tsx`,
+   `ui/settings/NewVersionNotice.tsx` and `useNewVersion.ts`,
+   `ui/app-home/NewVersionCard.tsx`. The live check is
+   `tests/foundry/setup-new-version.spec.ts`, run on a release build
+   against the private 14.370 server; the app part runs in the app harness
+   (the app's web part with native simulated) rather than on the emulator,
+   since the notice is web code and native only opens the tapped link
+   (already covered for every outside link).
 3. **Docs.** CONTRIBUTING's release step, PRIVACY.md, CHANGELOG, README if
-   the Install section should mention it.
+   the Install section should mention it. Done 2026-11-29: CONTRIBUTING
+   step 6 (announce), PRIVACY.md's GitHub line, README's Install. The
+   CHANGELOG entry comes with the 0.5.0 release commit, as for every
+   release.
 
 It ships as extension and app 0.5.0 (owner, 2026-11-29).
 
@@ -214,5 +232,9 @@ It ships as extension and app 0.5.0 (owner, 2026-11-29).
 - **Announced too early:** the step order and the manifest test cover
   this; a release page without the APK for a few minutes is the worst
   case.
-- **`getSelf` missing or failing in some browser:** the `update_url` check
-  is the fallback; if both fail, the notice doesn't show.
+- **`getSelf` missing or failing in some browser:** the install type is
+  unknown and the notice doesn't show.
+- **A compromised config file** could name a version that doesn't exist;
+  APK and unpacked users would see a notice for it every week, its link
+  going to a missing tag (security review, accepted: whoever controls that
+  file already controls the adapters, a bigger lever).

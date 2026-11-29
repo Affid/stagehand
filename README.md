@@ -77,8 +77,11 @@ Foundry VTT 13 and 14.
   from the Chrome Web Store. To load it by hand instead, download the zip
   from the [releases](https://github.com/Affid/stagehand/releases) and
   load it unpacked (`chrome://extensions`, Developer mode, Load unpacked).
+  The store keeps its copy up to date; one loaded unpacked says on Setup
+  and in its toolbar panel when a newer version is out.
 - Android app: the APK from the
-  [releases](https://github.com/Affid/stagehand/releases), sideloaded.
+  [releases](https://github.com/Affid/stagehand/releases), sideloaded. It
+  says on its home screen and on Setup when a newer version is out.
 
 ## First run
 

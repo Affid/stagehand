@@ -24,7 +24,8 @@ sends nothing to its author or to anyone else.
 - The Foundry servers you add, and only after you allow each one. The
   companion module connects only to the Foundry server it runs on.
 - This repository on GitHub, once a day, to read the Setup page's
-  configuration (selectors and switches, no code and no data about you).
+  configuration (selectors and switches, and the newest Stagehand's version
+  number; no code and no data about you).
 - foundryvtt.com, to read Foundry's release notes, only if you grant that
   permission on the Update page.
 
@@ -43,4 +44,4 @@ Questions or concerns: open an issue at
 https://github.com/Affid/stagehand/issues (or, for anything sensitive, a
 private report under Security).
 
-Last updated: 2026-11-24.
+Last updated: 2026-11-29.
