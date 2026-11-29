@@ -148,8 +148,22 @@ async function state(deps: RouterDeps, server: ServerId): Promise<SetupState> {
   };
 }
 
-/** A newer Stagehand to tell this browser or app about (new-version notice). */
+/**
+ * A newer Stagehand to tell this browser or app about (new-version notice).
+ * Only a notice: a failing read leaves it out, never Setup's state.
+ */
 async function newerStagehand(
+  deps: RouterDeps,
+): Promise<NewVersion | undefined> {
+  try {
+    return await lookUpNewerStagehand(deps);
+  } catch (error: unknown) {
+    logError("background", error);
+    return undefined;
+  }
+}
+
+async function lookUpNewerStagehand(
   deps: RouterDeps,
 ): Promise<NewVersion | undefined> {
   if (!deps.newVersion) return undefined;

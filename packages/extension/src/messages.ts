@@ -16,7 +16,8 @@ import { MAX_QUEUE } from "@stagehand/shared/world-flags";
 import { PackageCheckSchema } from "@stagehand/shared/updates/check";
 import { z } from "zod";
 import type { SetupConfig } from "./adapters/config.ts";
-import { type NewVersion, RELEASE_VERSION } from "./background/new-version.ts";
+import type { NewVersion } from "./background/new-version.ts";
+import { RELEASE_VERSION } from "./release-version.ts";
 import type { StoredSetup, UpdatesRecord } from "./background/state.ts";
 
 export const MAX_IMPORT_BYTES = 5_000_000;

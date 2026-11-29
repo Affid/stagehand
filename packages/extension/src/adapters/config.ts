@@ -3,7 +3,7 @@
 import { z } from "zod";
 import { V13_ADAPTER } from "../compat/v13/adapter.ts";
 import { V14_SELECTORS } from "./selectors.ts";
-import { RELEASE_VERSION } from "../background/new-version.ts";
+import { RELEASE_VERSION } from "../release-version.ts";
 
 const Selector = z.string().min(1).max(200);
 /** The lists hidden or mounted next to must be named by id: never `body`. */

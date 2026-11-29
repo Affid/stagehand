@@ -2,6 +2,7 @@
 // updates are told, the APK and an extension loaded unpacked, with a link to
 // the release page built here from the version, never taken from the config.
 import { isNewerVersion } from "@stagehand/shared/version";
+import { RELEASE_VERSION } from "../release-version.ts";
 import type { SerializedKeyValue } from "./kv.ts";
 
 /**
@@ -31,9 +32,6 @@ export interface Snooze {
 }
 
 export const SNOOZE_MS = 7 * 24 * 60 * 60 * 1000;
-
-/** A plain released version, as the config and the snooze carry it. */
-export const RELEASE_VERSION = /^\d{1,4}\.\d{1,4}\.\d{1,4}$/;
 
 const RELEASES = "https://github.com/Affid/stagehand/releases/tag";
 
@@ -69,13 +67,21 @@ export function isNewVersion(value: unknown): value is NewVersion {
   );
 }
 
+/**
+ * Hidden until `until`, but never more than a week from now: a later date
+ * is a bad value or a clock set back, and counts as no snooze.
+ */
+const isSnoozed = (until: number, now: number): boolean =>
+  now < until && until - now <= SNOOZE_MS;
+
 /** The newer release to tell this install about, or undefined. */
 export function newVersion(input: NewVersionInput): NewVersion | undefined {
   const { latest, install, snooze } = input;
   if (input.isDevBuild || latest === undefined) return undefined;
   if (install !== "app" && install !== "unpacked") return undefined;
   if (!isNewerVersion(latest, input.current)) return undefined;
-  if (snooze?.version === latest && input.now < snooze.until) return undefined;
+  if (snooze?.version === latest && isSnoozed(snooze.until, input.now))
+    return undefined;
   return { version: latest, url: releaseUrl(install, latest) };
 }
 
@@ -85,7 +91,7 @@ const isSnooze = (value: unknown): value is Snooze =>
   typeof value === "object" &&
   value !== null &&
   typeof (value as Snooze).version === "string" &&
-  typeof (value as Snooze).until === "number";
+  Number.isFinite((value as Snooze).until);
 
 /** The snooze, for this browser or app as a whole (not per server). */
 export function newVersionStore(kv: SerializedKeyValue) {

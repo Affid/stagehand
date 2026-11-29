@@ -84,6 +84,13 @@ describe("newVersion: Remind me in a week", () => {
     );
   });
 
+  test("a snooze reaching past a week from now (a bad value, or the clock set back) counts as none", () => {
+    for (const until of [NOW + SNOOZE_MS + 1, Number.POSITIVE_INFINITY])
+      expect(
+        newVersion(input({ snooze: { version: "0.5.1", until } })),
+      ).toEqual(expect.objectContaining({ version: "0.5.1" }));
+  });
+
   test("a newer release shows at once while an older one is snoozed", () => {
     expect(newVersion(input({ snooze: snoozed, latest: "0.5.2" }))).toEqual(
       expect.objectContaining({ version: "0.5.2" }),

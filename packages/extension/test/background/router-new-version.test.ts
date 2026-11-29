@@ -173,3 +173,23 @@ describe("router: Remind me in a week", () => {
       ).rejects.toThrow();
   });
 });
+
+describe("router: the notice never breaks Setup", () => {
+  test("a failing read leaves it out of the state, logged", async () => {
+    const { d } = deps();
+    await withServer(d);
+    const log = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    const broken: RouterDeps = {
+      ...d,
+      state: {
+        ...d.state,
+        newVersionSnooze: () => Promise.reject(new Error("storage is gone")),
+      },
+    };
+    const state = await setupState(broken);
+    expect(state.server).toBe(S);
+    expect(state.newVersion).toBeUndefined();
+    expect(log).toHaveBeenCalled();
+    log.mockRestore();
+  });
+});
