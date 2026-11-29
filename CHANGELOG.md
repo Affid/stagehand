@@ -7,6 +7,12 @@ and the Android app (`stagehand-app-v<version>`, the extension's version).
 
 ## 2026-11-30
 
+### Companion module 0.2.1
+
+- Text in a module's side panel (its name, id and facts) can be selected
+  and copied; Foundry makes its whole page unselectable, the panel
+  included.
+
 ### Extension 0.5.0
 
 - A copy loaded unpacked from the zip says when a newer Stagehand is out:
