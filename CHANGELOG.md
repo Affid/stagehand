@@ -5,6 +5,27 @@ the companion module (`stagehand-v<version>`, its `module.json`), the
 browser extension (`stagehand-extension-v<version>`, its `manifest.json`)
 and the Android app (`stagehand-app-v<version>`, the extension's version).
 
+## 2026-11-30
+
+### Extension 0.5.0
+
+- A copy loaded unpacked from the zip says when a newer Stagehand is out:
+  one line at the foot of Setup's worlds list, above Settings, and a
+  notice at the top of the toolbar panel, each with a link to the release
+  page and Remind me in a week. Store installs never show it, since the
+  browser updates them. Versions before this one can't show it, so this
+  update still has to be found by hand.
+- The newest version is read from the configuration Stagehand already
+  fetches from this repository once a day; nothing new is sent anywhere.
+
+### Android app 0.5.0
+
+- The app says when a newer Stagehand is out: a card on its home screen,
+  just above the build line, and the same line at the foot of Setup's
+  worlds list, each with a link to the app's release page (what's new and
+  the APK) and Remind me in a week. From this version on; 0.4.0 and older
+  can't show it.
+
 ## 2026-11-27
 
 ### Extension 0.4.0
