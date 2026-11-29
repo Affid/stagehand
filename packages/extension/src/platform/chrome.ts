@@ -2,6 +2,7 @@
 // Thin glue, exercised by the end-to-end suite (pnpm test:foundry).
 import { logError } from "@stagehand/shared/log";
 import type { KeyValue } from "../background/kv.ts";
+import { type InstallType, installTypeOf } from "../background/new-version.ts";
 import type { ScriptingPlatform } from "../background/registration.ts";
 
 export function chromeKeyValue(): KeyValue {
@@ -48,4 +49,18 @@ export function chromeScripting(): ScriptingPlatform {
         })),
       ),
   };
+}
+
+/**
+ * How the browser installed this extension, for the new-version notice.
+ * management.getSelf needs no permission; without it nothing is told, which
+ * is better than telling a store install its browser already updates.
+ */
+export async function chromeInstallType(): Promise<InstallType> {
+  try {
+    return installTypeOf((await chrome.management.getSelf()).installType);
+  } catch (error: unknown) {
+    logError("background", error);
+    return "unknown";
+  }
 }

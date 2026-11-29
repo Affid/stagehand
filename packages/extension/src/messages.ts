@@ -16,6 +16,7 @@ import { MAX_QUEUE } from "@stagehand/shared/world-flags";
 import { PackageCheckSchema } from "@stagehand/shared/updates/check";
 import { z } from "zod";
 import type { SetupConfig } from "./adapters/config.ts";
+import { type NewVersion, RELEASE_VERSION } from "./background/new-version.ts";
 import type { StoredSetup, UpdatesRecord } from "./background/state.ts";
 
 export const MAX_IMPORT_BYTES = 5_000_000;
@@ -119,6 +120,13 @@ export const ExtensionMessageSchema = z.discriminatedUnion("kind", [
   }),
   /** Setup opens the settings panel (servers, foundryvtt.com). */
   z.object({ kind: z.literal("open-settings") }),
+  /** The popup and the app's home: a newer Stagehand to tell about, if any. */
+  z.object({ kind: z.literal("new-version") }),
+  /** Remind me in a week, from any of the notice's places. */
+  z.object({
+    kind: z.literal("snooze-new-version"),
+    version: z.string().regex(RELEASE_VERSION),
+  }),
 ]);
 
 export type ExtensionMessage = z.infer<typeof ExtensionMessageSchema>;
@@ -138,4 +146,6 @@ export interface SetupState {
   readonly newsUnread: readonly string[];
   /** The last check of the server's packages, and refused downloads. */
   readonly updatesCheck: UpdatesRecord;
+  /** A newer Stagehand to tell about (APK and unpacked installs only). */
+  readonly newVersion?: NewVersion | undefined;
 }

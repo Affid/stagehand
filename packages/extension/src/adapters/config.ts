@@ -3,6 +3,7 @@
 import { z } from "zod";
 import { V13_ADAPTER } from "../compat/v13/adapter.ts";
 import { V14_SELECTORS } from "./selectors.ts";
+import { RELEASE_VERSION } from "../background/new-version.ts";
 
 const Selector = z.string().min(1).max(200);
 /** The lists hidden or mounted next to must be named by id: never `body`. */
@@ -29,6 +30,12 @@ export const SetupConfigSchema = z.object({
   configVersion: z.literal(1),
   revision: z.number().int().nonnegative(),
   adapters: z.array(AdapterSchema),
+  /**
+   * The newest released extension and app (docs/NEW-VERSION-NOTICE-PLAN.md).
+   * Only the published file has it. A malformed one is dropped, never the
+   * whole config; older builds ignore the key.
+   */
+  latest: z.string().regex(RELEASE_VERSION).optional().catch(undefined),
 });
 
 export type Adapter = z.infer<typeof AdapterSchema>;

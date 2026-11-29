@@ -22,9 +22,16 @@ export interface ConfigDeps {
   readonly now: () => number;
 }
 
-/** The newer of two configs; the bundled one wins a tie. */
-const newer = (remote: SetupConfig, bundled: SetupConfig): SetupConfig =>
-  remote.revision > bundled.revision ? remote : bundled;
+/**
+ * The newer adapters of two configs (the bundled one wins a tie), with the
+ * remote's newest Stagehand whichever adapters win: only the remote has it.
+ */
+const newer = (remote: SetupConfig, bundled: SetupConfig): SetupConfig => {
+  const adapters = remote.revision > bundled.revision ? remote : bundled;
+  return remote.latest === undefined
+    ? adapters
+    : { ...adapters, latest: remote.latest };
+};
 
 async function fetchRemote(deps: ConfigDeps): Promise<SetupConfig | undefined> {
   try {

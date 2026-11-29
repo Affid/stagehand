@@ -41,6 +41,12 @@ import {
   type ServerId,
   serverIdOfPage,
 } from "./servers.ts";
+import {
+  type InstallType,
+  type NewVersion,
+  newVersion,
+  SNOOZE_MS,
+} from "./new-version.ts";
 import type { ServerState } from "./state.ts";
 import { librarySynced, syncLibrary } from "./library-sync.ts";
 import { syncWorlds } from "./world-sync.ts";
@@ -63,6 +69,13 @@ export interface RouterDeps {
   readonly loadConfig: () => Promise<SetupConfig>;
   readonly now: () => string;
   readonly uuid: () => string;
+  /** Telling of a newer Stagehand; without it (tests, tools) nothing is told. */
+  readonly newVersion?: NewVersionDeps;
+}
+
+export interface NewVersionDeps {
+  readonly installType: () => Promise<InstallType>;
+  readonly isDevBuild: boolean;
 }
 
 type Msg<K extends ExtensionMessage["kind"]> = Extract<
@@ -131,7 +144,39 @@ async function state(deps: RouterDeps, server: ServerId): Promise<SetupState> {
     fresh: await freshModules(deps, server),
     newsUnread: await unreadNews(deps, server),
     updatesCheck: await s.updatesCheck(server),
+    newVersion: await newerStagehand(deps),
   };
+}
+
+/** A newer Stagehand to tell this browser or app about (new-version notice). */
+async function newerStagehand(
+  deps: RouterDeps,
+): Promise<NewVersion | undefined> {
+  if (!deps.newVersion) return undefined;
+  const [config, install, snooze] = await Promise.all([
+    deps.loadConfig(),
+    deps.newVersion.installType(),
+    deps.state.newVersionSnooze(),
+  ]);
+  return newVersion({
+    current: deps.extensionVersion,
+    latest: config.latest,
+    install,
+    isDevBuild: deps.newVersion.isDevBuild,
+    snooze,
+    now: Date.parse(deps.now()),
+  });
+}
+
+/** Remind me in a week: for this browser or app, whichever page asked. */
+async function snoozeNewVersion(
+  deps: RouterDeps,
+  m: Msg<"snooze-new-version">,
+): Promise<void> {
+  await deps.state.snoozeNewVersion(
+    m.version,
+    Date.parse(deps.now()) + SNOOZE_MS,
+  );
 }
 
 /** Changes need an admin-verified browser (PR-2) and a known version (V-3). */
@@ -312,6 +357,10 @@ async function fromSetup(
   if (m.kind === "foundry-releases")
     return readReleases(deps.releases, m.version);
   if (m.kind === "open-settings") return deps.openSettings();
+  if (m.kind === "snooze-new-version") {
+    await snoozeNewVersion(deps, m);
+    return state(deps, server);
+  }
   if (await viewOnly(deps, server, m)) return state(deps, server);
   if (!SETUP_WRITES.has(m.kind))
     throw new Error(`Unexpected ${m.kind} from Setup`);
@@ -351,6 +400,9 @@ async function fromExtension(
   m: ExtensionMessage,
 ): Promise<unknown> {
   if (m.kind === "list-servers") return listServers(deps);
+  if (m.kind === "snooze-new-version") await snoozeNewVersion(deps, m);
+  if (m.kind === "new-version" || m.kind === "snooze-new-version")
+    return { newVersion: (await newerStagehand(deps)) ?? null };
   if (m.kind === "adding-server") {
     pendingOf(deps).add(normalizeServerUrl(m.server));
     return {};

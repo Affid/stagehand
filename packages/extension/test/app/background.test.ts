@@ -128,4 +128,10 @@ describe("the background in the app: route requests from native", () => {
     expect(s.deps.now()).toBe("2026-11-08T10:00:00.000Z");
     vi.useRealTimers();
   });
+
+  test("the app is always sideloaded: a newer Stagehand is told (tests run as a dev build)", async () => {
+    const s = start();
+    expect(await s.deps.newVersion?.installType()).toBe("app");
+    expect(s.deps.newVersion?.isDevBuild).toBe(true);
+  });
 });

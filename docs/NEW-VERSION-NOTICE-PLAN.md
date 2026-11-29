@@ -16,12 +16,12 @@ updates Stagehand for them (Chrome Web Store) see nothing new.
 
 ## How it works today (0.4.0)
 
-| Install | What updates it | Does the user find out? |
-|---|---|---|
-| Chrome Web Store | Chrome, in the background, once a version passes review | Doesn't need to; nothing says it changed |
-| Zip from GitHub, loaded unpacked | Nothing: Chrome never updates unpacked extensions | No |
-| Firefox (the same zip, loaded by hand) | Nothing: the manifest has no `update_url`, and there is no AMO listing | No |
-| Android APK, sideloaded | Nothing | No |
+| Install                                | What updates it                                                        | Does the user find out?                  |
+| -------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------- |
+| Chrome Web Store                       | Chrome, in the background, once a version passes review                | Doesn't need to; nothing says it changed |
+| Zip from GitHub, loaded unpacked       | Nothing: Chrome never updates unpacked extensions                      | No                                       |
+| Firefox (the same zip, loaded by hand) | Nothing: the manifest has no `update_url`, and there is no AMO listing | No                                       |
+| Android APK, sideloaded                | Nothing                                                                | No                                       |
 
 - Nothing in Stagehand checks for a newer Stagehand. `extensionVersion`
   reaches the router's dependencies (`background/router.ts:62`, from
@@ -153,7 +153,7 @@ Web Store disclosures stay as they are.
 1. **Data.** Tests first. `latest` in the schema, parsed separately;
    `loadSetupConfig` returns it beside the adapters; `config:write` keeps
    it; the file tests. A small pure model, `newerRelease(current, latest,
-   installType, isDev)`, giving `{ version, url }` or nothing. The
+installType, isDev)`, giving `{ version, url }` or nothing. The
    background computes it (extension: `management.getSelf`; app: always
    sideloaded), puts it in `SetupState` and answers the popup and the app
    home through their settings platform. Confirm `getSelf` without the

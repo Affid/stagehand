@@ -18,6 +18,7 @@ import {
 import type { PackageCheck } from "@stagehand/shared/updates/check";
 import { type SerializedKeyValue, type Updated, withResult } from "./kv.ts";
 import type { ServerId } from "./servers.ts";
+import { newVersionStore } from "./new-version.ts";
 
 /** The server's file as this browser last saw it: the merge's base. */
 export interface SyncBase {
@@ -384,5 +385,6 @@ export function createState(kv: SerializedKeyValue) {
     ...intakeStore(kv),
     ...newsStore(kv),
     ...updatesStore(kv),
+    ...newVersionStore(kv),
   };
 }

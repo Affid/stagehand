@@ -4,7 +4,12 @@ import { logError } from "@stagehand/shared/log";
 import type { SetupConfig } from "../adapters/config.ts";
 import { loadSetupConfig } from "../adapters/remote.ts";
 import { serialized } from "../background/kv.ts";
-import { chromeKeyValue, chromeScripting } from "../platform/chrome.ts";
+import {
+  chromeInstallType,
+  chromeKeyValue,
+  chromeScripting,
+} from "../platform/chrome.ts";
+import { IS_DEV_BUILD } from "../build-info.ts";
 import { FOUNDRY_ORIGIN, fetchRelease } from "../background/releases.ts";
 import { grantedOrigins, restoreServers, route } from "../background/router.ts";
 import { createState } from "../background/state.ts";
@@ -62,6 +67,7 @@ const deps = {
   extensionUrl: chrome.runtime.getURL(""),
   extensionVersion: chrome.runtime.getManifest().version,
   loadConfig,
+  newVersion: { installType: chromeInstallType, isDevBuild: IS_DEV_BUILD },
   now: () => new Date().toISOString(),
   uuid: () => crypto.randomUUID(),
 };

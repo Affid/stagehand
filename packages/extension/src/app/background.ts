@@ -8,6 +8,7 @@ import { loadSetupConfig } from "../adapters/remote.ts";
 import { serialized } from "../background/kv.ts";
 import { route, type RouterDeps } from "../background/router.ts";
 import { createState } from "../background/state.ts";
+import { IS_DEV_BUILD } from "../build-info.ts";
 import type { NativeBridge } from "./bridge.ts";
 import {
   APP_ID,
@@ -55,6 +56,11 @@ export function nativeRouterDeps(
     extensionId: APP_ID,
     extensionUrl: APP_URL,
     extensionVersion: app.version,
+    // Sideloaded: nothing updates the app, so a newer release is told.
+    newVersion: {
+      installType: () => Promise.resolve("app"),
+      isDevBuild: IS_DEV_BUILD,
+    },
     loadConfig: () => {
       config ??= loadSetupConfig({
         kv,
