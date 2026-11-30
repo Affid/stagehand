@@ -18,13 +18,13 @@
 <line x1="45.2" x2="768" y1="104" y2="104" stroke="#eaeef2" stroke-width="1"/>
 <text x="37.2" y="108" font-size="11" fill="#6e7781" text-anchor="end">40</text>
 <text x="45.2" y="286" font-size="11" fill="#6e7781">Nov 10, 2026</text>
-<text x="205.8" y="286" font-size="11" fill="#6e7781" text-anchor="middle">Nov 14</text>
-<text x="326.3" y="286" font-size="11" fill="#6e7781" text-anchor="middle">Nov 17</text>
-<text x="486.9" y="286" font-size="11" fill="#6e7781" text-anchor="middle">Nov 21</text>
-<text x="607.4" y="286" font-size="11" fill="#6e7781" text-anchor="middle">Nov 24</text>
-<text x="768" y="286" font-size="11" fill="#6e7781" text-anchor="end">Nov 28</text>
-<path d="M45.2 260 L85.4 248 L125.5 152 L165.7 236 L205.8 256 L246 248 L286.1 240 L326.3 252 L366.4 240 L406.6 260 L446.8 256 L486.9 252 L527.1 264 L567.2 252 L607.4 256 L647.5 256 L687.7 264 L727.8 260 L768 260" fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="768" cy="260" r="4" fill="#2a78d6" stroke="#ffffff" stroke-width="2"/>
-<path d="M45.2 232 L85.4 152 L125.5 112 L165.7 124 L205.8 136 L246 224 L286.1 208 L326.3 184 L366.4 208 L406.6 188 L446.8 208 L486.9 128 L527.1 240 L567.2 236 L607.4 168 L647.5 248 L687.7 256 L727.8 220 L768 232" fill="none" stroke="#eb6834" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="768" cy="232" r="4" fill="#eb6834" stroke="#ffffff" stroke-width="2"/>
+<text x="197.4" y="286" font-size="11" fill="#6e7781" text-anchor="middle">Nov 14</text>
+<text x="349.5" y="286" font-size="11" fill="#6e7781" text-anchor="middle">Nov 18</text>
+<text x="463.7" y="286" font-size="11" fill="#6e7781" text-anchor="middle">Nov 21</text>
+<text x="615.8" y="286" font-size="11" fill="#6e7781" text-anchor="middle">Nov 25</text>
+<text x="768" y="286" font-size="11" fill="#6e7781" text-anchor="end">Nov 29</text>
+<path d="M45.2 260 L83.2 248 L121.3 152 L159.3 236 L197.4 256 L235.4 248 L273.5 240 L311.5 252 L349.5 240 L387.6 260 L425.6 256 L463.7 252 L501.7 264 L539.7 252 L577.8 256 L615.8 256 L653.9 264 L691.9 260 L730 260 L768 252" fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="768" cy="252" r="4" fill="#2a78d6" stroke="#ffffff" stroke-width="2"/>
+<path d="M45.2 232 L83.2 152 L121.3 112 L159.3 124 L197.4 136 L235.4 224 L273.5 208 L311.5 184 L349.5 208 L387.6 188 L425.6 208 L463.7 128 L501.7 240 L539.7 236 L577.8 168 L615.8 248 L653.9 256 L691.9 220 L730 232 L768 240" fill="none" stroke="#eb6834" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="768" cy="240" r="4" fill="#eb6834" stroke="#ffffff" stroke-width="2"/>
 </svg>
