@@ -1,6 +1,6 @@
 # Stagehand download counts
 
-Written once a day by the Download counts workflow (`.github/workflows/stats.yml` on `main`). Last snapshot: Dec 12, 2026. Do not edit by hand: the next run replaces this file and the charts.
+Written once a day by the Download counts workflow (`.github/workflows/stats.yml` on `main`). Last snapshot: Dec 13, 2026. Do not edit by hand: the next run replaces this file and the charts.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Affid/stagehand/stats/card-dark.svg">
@@ -25,14 +25,14 @@ Written once a day by the Download counts workflow (`.github/workflows/stats.yml
 | Companion module | 124 | `stagehand.zip` downloads: the companion module installed or updated by Foundry. |
 | Extension zip | 25 | The extension's zip from the releases, for people who load it unpacked. |
 | Android app | 30 | The APK from the releases, sideloaded. |
-| Foundry lookups | 948 | `module.json` downloads: Foundry reading the release manifest through the foundryvtt.com listing. These are lookups, not installs. |
+| Foundry lookups | 977 | `module.json` downloads: Foundry reading the release manifest through the foundryvtt.com listing. These are lookups, not installs. |
 
 <details>
 <summary>Every release file</summary>
 
 | Release | File | Downloads |
 | --- | --- | ---: |
-| stagehand-v0.2.1 | module.json | 388 |
+| stagehand-v0.2.1 | module.json | 417 |
 | stagehand-v0.2.1 | stagehand.zip | 37 |
 | stagehand-v0.2.0 | module.json | 316 |
 | stagehand-v0.2.0 | stagehand.zip | 36 |
