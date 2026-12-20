@@ -4,7 +4,7 @@
 <text x="24" y="38" font-size="16" fill="#f0f6fc" font-weight="600">Downloads so far</text>
 <text x="24" y="58" font-size="12" fill="#9198a1">Store installs and release file downloads of each part, day by day</text>
 <line x1="24" x2="38" y1="78" y2="78" stroke="#3987e5" stroke-width="2" stroke-linecap="round"/>
-<text x="44" y="82" font-size="12" fill="#9198a1">Companion module<tspan dx="6" font-weight="600" fill="#f0f6fc">128</tspan></text>
+<text x="44" y="82" font-size="12" fill="#9198a1">Companion module<tspan dx="6" font-weight="600" fill="#f0f6fc">129</tspan></text>
 <line x1="210.8" x2="224.8" y1="78" y2="78" stroke="#c98500" stroke-width="2" stroke-linecap="round"/>
 <text x="230.8" y="82" font-size="12" fill="#9198a1">Chrome Web Store<tspan dx="6" font-weight="600" fill="#f0f6fc">318</tspan></text>
 <line x1="397.6" x2="411.6" y1="78" y2="78" stroke="#d95926" stroke-width="2" stroke-linecap="round"/>
@@ -22,17 +22,17 @@
 <line x1="51.8" x2="768" y1="104" y2="104" stroke="#21262d" stroke-width="1"/>
 <text x="43.8" y="108" font-size="11" fill="#9198a1" text-anchor="end">400</text>
 <text x="51.8" y="286" font-size="11" fill="#9198a1">Nov 11, 2026</text>
-<text x="202.6" y="286" font-size="11" fill="#9198a1" text-anchor="middle">Nov 19</text>
-<text x="334.5" y="286" font-size="11" fill="#9198a1" text-anchor="middle">Nov 26</text>
-<text x="485.3" y="286" font-size="11" fill="#9198a1" text-anchor="middle">Dec 4</text>
-<text x="617.2" y="286" font-size="11" fill="#9198a1" text-anchor="middle">Dec 11</text>
-<text x="768" y="286" font-size="11" fill="#9198a1" text-anchor="end">Dec 19</text>
-<path d="M89.5 253.2 L108.3 252.4 L127.2 250 L146 248 L164.9 247.2 L183.7 246 L202.6 243.6 L221.4 239.2 L240.3 238 L259.1 237.6 L278 236.4 L296.8 234.8 L315.7 233.2 L334.5 233.2 L353.4 230.4 L372.2 229.6 L391.1 229.2 L409.9 226 L428.7 223.2 L466.4 221.6 L485.3 220 L504.1 219.2 L523 219.2 L541.8 217.6 L560.7 216.4 L579.5 216 L598.4 215.2 L617.2 214.8 L636.1 214.4 L654.9 214.4 L673.8 213.6 L711.5 213.2 L730.3 213.2 L749.2 213.2 L768 212.8" fill="none" stroke="#3987e5" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="768" cy="212.8" r="4" fill="#3987e5" stroke="#0d1117" stroke-width="2"/>
-<path d="M51.8 257.2 L70.6 244.4 L89.5 234 L108.3 221.6 L127.2 210 L146 199.6 L164.9 188.8 L183.7 178.4 L202.6 168 L221.4 157.2 L240.3 146.8 L259.1 136.8" fill="none" stroke="#c98500" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="259.1" cy="136.8" r="4" fill="#c98500" stroke="#0d1117" stroke-width="2"/>
-<path d="M89.5 257.6 L108.3 257.6 L127.2 257.2 L146 256.8 L164.9 256.8 L183.7 256.4 L202.6 256.4 L221.4 256 L240.3 256 L259.1 256 L278 256 L296.8 256 L315.7 256 L334.5 256 L353.4 256 L372.2 255.6 L391.1 255.6 L409.9 254.4 L428.7 254 L466.4 254 L485.3 254 L504.1 254 L523 254 L541.8 254 L560.7 254 L579.5 254 L598.4 254 L617.2 254 L636.1 254 L654.9 254 L673.8 254 L711.5 254 L730.3 254 L749.2 254 L768 254" fill="none" stroke="#d95926" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="198.7" y="286" font-size="11" fill="#9198a1" text-anchor="middle">Nov 19</text>
+<text x="345.6" y="286" font-size="11" fill="#9198a1" text-anchor="middle">Nov 27</text>
+<text x="474.2" y="286" font-size="11" fill="#9198a1" text-anchor="middle">Dec 4</text>
+<text x="621.1" y="286" font-size="11" fill="#9198a1" text-anchor="middle">Dec 12</text>
+<text x="768" y="286" font-size="11" fill="#9198a1" text-anchor="end">Dec 20</text>
+<path d="M88.5 253.2 L106.9 252.4 L125.3 250 L143.6 248 L162 247.2 L180.3 246 L198.7 243.6 L217.1 239.2 L235.4 238 L253.8 237.6 L272.2 236.4 L290.5 234.8 L308.9 233.2 L327.3 233.2 L345.6 230.4 L364 229.6 L382.4 229.2 L400.7 226 L419.1 223.2 L455.8 221.6 L474.2 220 L492.5 219.2 L510.9 219.2 L529.3 217.6 L547.6 216.4 L566 216 L584.4 215.2 L602.7 214.8 L621.1 214.4 L639.5 214.4 L657.8 213.6 L694.5 213.2 L712.9 213.2 L731.3 213.2 L749.6 212.8 L768 212.4" fill="none" stroke="#3987e5" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="768" cy="212.4" r="4" fill="#3987e5" stroke="#0d1117" stroke-width="2"/>
+<path d="M51.8 257.2 L70.2 244.4 L88.5 234 L106.9 221.6 L125.3 210 L143.6 199.6 L162 188.8 L180.3 178.4 L198.7 168 L217.1 157.2 L235.4 146.8 L253.8 136.8" fill="none" stroke="#c98500" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="253.8" cy="136.8" r="4" fill="#c98500" stroke="#0d1117" stroke-width="2"/>
+<path d="M88.5 257.6 L106.9 257.6 L125.3 257.2 L143.6 256.8 L162 256.8 L180.3 256.4 L198.7 256.4 L217.1 256 L235.4 256 L253.8 256 L272.2 256 L290.5 256 L308.9 256 L327.3 256 L345.6 256 L364 255.6 L382.4 255.6 L400.7 254.4 L419.1 254 L455.8 254 L474.2 254 L492.5 254 L510.9 254 L529.3 254 L547.6 254 L566 254 L584.4 254 L602.7 254 L621.1 254 L639.5 254 L657.8 254 L694.5 254 L712.9 254 L731.3 254 L749.6 254 L768 254" fill="none" stroke="#d95926" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="768" cy="254" r="4" fill="#d95926" stroke="#0d1117" stroke-width="2"/>
-<path d="M89.5 260 L108.3 260 L127.2 260 L146 260 L164.9 260 L183.7 260 L202.6 260 L221.4 259.2 L240.3 259.2 L259.1 259.2 L278 259.2 L296.8 258.8 L315.7 258.8 L334.5 258.8 L353.4 258.8 L372.2 258 L391.1 257.6 L409.9 254.4 L428.7 254.4 L466.4 254.4 L485.3 252.8 L504.1 252.8 L523 252.8 L541.8 252.8 L560.7 252.8 L579.5 252.8 L598.4 252.4 L617.2 252 L636.1 252 L654.9 252 L673.8 251.6 L711.5 251.6 L730.3 251.6 L749.2 251.6 L768 251.6" fill="none" stroke="#199e70" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M88.5 260 L106.9 260 L125.3 260 L143.6 260 L162 260 L180.3 260 L198.7 260 L217.1 259.2 L235.4 259.2 L253.8 259.2 L272.2 259.2 L290.5 258.8 L308.9 258.8 L327.3 258.8 L345.6 258.8 L364 258 L382.4 257.6 L400.7 254.4 L419.1 254.4 L455.8 254.4 L474.2 252.8 L492.5 252.8 L510.9 252.8 L529.3 252.8 L547.6 252.8 L566 252.8 L584.4 252.4 L602.7 252 L621.1 252 L639.5 252 L657.8 251.6 L694.5 251.6 L712.9 251.6 L731.3 251.6 L749.6 251.6 L768 251.6" fill="none" stroke="#199e70" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="768" cy="251.6" r="4" fill="#199e70" stroke="#0d1117" stroke-width="2"/>
 </svg>
