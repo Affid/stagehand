@@ -2,12 +2,12 @@
 <title>Stagehand downloads</title>
 <rect x="0.5" y="0.5" width="799" height="177" rx="6" fill="#0d1117" stroke="#3d444d"/>
 <text x="24" y="34" font-size="14" fill="#f0f6fc" font-weight="600">Stagehand downloads</text>
-<text x="776" y="34" font-size="12" fill="#9198a1" text-anchor="end">Updated Dec 30, 2026</text>
+<text x="776" y="34" font-size="12" fill="#9198a1" text-anchor="end">Updated Dec 31, 2026</text>
 <line x1="24" x2="38" y1="64" y2="64" stroke="#3987e5" stroke-width="2" stroke-linecap="round"/>
 <text x="44" y="68" font-size="12" fill="#9198a1">Companion module</text>
-<text x="24" y="106" font-size="30" fill="#f0f6fc" font-weight="600">133</text>
-<text x="24" y="128" font-size="12" fill="#3fb950">+3 in 7 days</text>
-<path d="M116 108 L118.5 103.5 L120.9 99.5 L125.8 97.3 L128.3 95 L130.7 93.9 L133.2 93.9 L135.6 91.6 L138.1 89.9 L140.5 89.3 L143 88.2 L145.4 87.7 L147.9 87.1 L150.3 87.1 L152.8 86 L157.7 85.4 L160.1 85.4 L162.6 85.4 L165 84.8 L167.5 84.3 L169.9 84.3 L172.4 83.7 L174.8 83.7 L177.3 83.7 L179.7 83.1 L182.2 83.1 L184.6 82.6 L187.1 82 L189.5 82 L192 82" fill="none" stroke="#656c76" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="24" y="106" font-size="30" fill="#f0f6fc" font-weight="600">134</text>
+<text x="24" y="128" font-size="12" fill="#3fb950">+4 in 7 days</text>
+<path d="M116 108 L118.5 103.3 L123.4 100.7 L125.8 98 L128.3 96.7 L130.7 96.7 L133.2 94 L135.6 92 L138.1 91.3 L140.5 90 L143 89.3 L145.4 88.7 L147.9 88.7 L150.3 87.3 L155.2 86.7 L157.7 86.7 L160.1 86.7 L162.6 86 L165 85.3 L167.5 85.3 L169.9 84.7 L172.4 84.7 L174.8 84.7 L177.3 84 L179.7 84 L182.2 83.3 L184.6 82.7 L187.1 82.7 L189.5 82.7 L192 82" fill="none" stroke="#656c76" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="192" cy="82" r="4" fill="#3987e5" stroke="#0d1117" stroke-width="2"/>
 <line x1="216" x2="230" y1="64" y2="64" stroke="#c98500" stroke-width="2" stroke-linecap="round"/>
 <text x="236" y="68" font-size="12" fill="#9198a1">Chrome Web Store</text>
@@ -19,13 +19,13 @@
 <text x="428" y="68" font-size="12" fill="#9198a1">Extension zip</text>
 <text x="408" y="106" font-size="30" fill="#f0f6fc" font-weight="600">25</text>
 <text x="408" y="128" font-size="12" fill="#9198a1">0 in 7 days</text>
-<path d="M500 108 L502.5 88.5 L504.9 82 L509.8 82 L512.3 82 L514.7 82 L517.2 82 L519.6 82 L522.1 82 L524.5 82 L527 82 L529.4 82 L531.9 82 L534.3 82 L536.8 82 L541.7 82 L544.1 82 L546.6 82 L549 82 L551.5 82 L553.9 82 L556.4 82 L558.8 82 L561.3 82 L563.7 82 L566.2 82 L568.6 82 L571.1 82 L573.5 82 L576 82" fill="none" stroke="#656c76" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M500 108 L502.5 82 L507.4 82 L509.8 82 L512.3 82 L514.7 82 L517.2 82 L519.6 82 L522.1 82 L524.5 82 L527 82 L529.4 82 L531.9 82 L534.3 82 L539.2 82 L541.7 82 L544.1 82 L546.6 82 L549 82 L551.5 82 L553.9 82 L556.4 82 L558.8 82 L561.3 82 L563.7 82 L566.2 82 L568.6 82 L571.1 82 L573.5 82 L576 82" fill="none" stroke="#656c76" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="576" cy="82" r="4" fill="#d95926" stroke="#0d1117" stroke-width="2"/>
 <line x1="600" x2="614" y1="64" y2="64" stroke="#199e70" stroke-width="2" stroke-linecap="round"/>
 <text x="620" y="68" font-size="12" fill="#9198a1">Android app</text>
 <text x="600" y="106" font-size="30" fill="#f0f6fc" font-weight="600">31</text>
 <text x="600" y="128" font-size="12" fill="#9198a1">0 in 7 days</text>
-<path d="M692 108 L694.5 94.1 L696.9 94.1 L701.8 94.1 L704.3 87.2 L706.7 87.2 L709.2 87.2 L711.6 87.2 L714.1 87.2 L716.5 87.2 L719 85.5 L721.4 83.7 L723.9 83.7 L726.3 83.7 L728.8 82 L733.7 82 L736.1 82 L738.6 82 L741 82 L743.5 82 L745.9 82 L748.4 82 L750.8 82 L753.3 82 L755.7 82 L758.2 82 L760.6 82 L763.1 82 L765.5 82 L768 82" fill="none" stroke="#656c76" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M692 108 L694.5 108 L699.4 108 L701.8 93.1 L704.3 93.1 L706.7 93.1 L709.2 93.1 L711.6 93.1 L714.1 93.1 L716.5 89.4 L719 85.7 L721.4 85.7 L723.9 85.7 L726.3 82 L731.2 82 L733.7 82 L736.1 82 L738.6 82 L741 82 L743.5 82 L745.9 82 L748.4 82 L750.8 82 L753.3 82 L755.7 82 L758.2 82 L760.6 82 L763.1 82 L765.5 82 L768 82" fill="none" stroke="#656c76" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="768" cy="82" r="4" fill="#199e70" stroke="#0d1117" stroke-width="2"/>
 <text x="24" y="162" font-size="11" fill="#9198a1">Chrome Web Store installs as of Nov 22, from its dashboard. The rest are GitHub release downloads.</text>
 </svg>
